@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herth — AI That Protects Your Properties</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            background: #ffffff;
+        }
+
+        /* Nav */
+        nav {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: #1a1a2e;
+            letter-spacing: -0.5px;
+        }
+        .logo span { color: #4f46e5; font-size: 26px; letter-spacing: 1px; }
+        .nav-cta {
+            background: #4f46e5;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .nav-cta:hover { background: #4338ca; }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px 60px;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            color: #1a1a2e;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 19px;
+            color: #64748b;
+            max-width: 640px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            max-width: 900px;
+            margin: 0 auto 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            background: #1a1a2e;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .stat {
+            padding: 32px 24px;
+            text-align: center;
+            border-right: 1px solid #2a2a4e;
+        }
+        .stat:last-child { border-right: none; }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #818cf8;
+            margin-bottom: 4px;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Problem section */
+        .problem {
+            background: #f8fafc;
+            padding: 80px 40px;
+        }
+        .problem-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #4f46e5;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .problem h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .problem-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+        }
+        .problem-card .penalty {
+            font-size: 28px;
+            font-weight: 800;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+        .problem-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .problem-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Solution section */
+        .solution {
+            padding: 80px 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .solution h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .solution > p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 48px;
+            max-width: 640px;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .feature {
+            padding: 4px 0;
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #eef2ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        .feature h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .feature p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Before/After */
+        .comparison {
+            background: #1a1a2e;
+            padding: 80px 40px;
+            color: white;
+        }
+        .comparison-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .comparison h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .comparison-col h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid;
+        }
+        .before h3 { color: #f87171; border-color: #f87171; }
+        .after h3 { color: #818cf8; border-color: #818cf8; }
+        .comparison-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #2a2a4e;
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* CTA section */
+        .cta-section {
+            padding: 80px 40px;
+            text-align: center;
+            background: #f8fafc;
+        }
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .cta-section p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .signup-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto 16px;
+            flex-wrap: wrap;
+        }
+        .signup-form input {
+            flex: 1;
+            min-width: 240px;
+            padding: 14px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .signup-form input:focus { border-color: #4f46e5; }
+        .signup-form button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .signup-form button:hover { background: #4338ca; }
+        .cta-note {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Success message */
+        .success-msg {
+            display: none;
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-bar { grid-template-columns: 1fr; }
+            .stat { border-right: none; border-bottom: 1px solid #2a2a4e; }
+            .stat:last-child { border-bottom: none; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .feature-list { grid-template-columns: 1fr; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .hero { padding: 40px 20px 40px; }
+            .problem, .solution, .comparison, .cta-section { padding: 60px 20px; }
+            nav { padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><span>herth</span></div>
+    <a href="#signup" class="nav-cta">Join Waitlist</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge">MEET THEA &mdash; YOUR AI LETTING AGENT</div>
+    <h1>She tracks your compliance.<br>She talks to your tenants.<br>She <span class="highlight">never misses a deadline.</span></h1>
+    <p>Thea is an AI agent that understands UK tenancy law, monitors every regulatory deadline across your portfolio, handles tenant messages 24/7, and acts before you get fined. Not a dashboard. An actual member of your team.</p>
+</section>
+
+<div class="stats-bar">
+    <div class="stat">
+        <div class="stat-number">&pound;26.4M</div>
+        <div class="stat-label">Fines issued to UK landlords (2022-24)</div>
+    </div>
+    <div class="stat">
+        <div class="stat-number">26%</div>
+        <div class="stat-label">Rental properties failing gas safety checks</div>
+    </div>
+    <div class="stat">
+        <div class="stat-number">&pound;40,000</div>
+        <div class="stat-label">New maximum penalty per breach (May 2026)</div>
+    </div>
+</div>
+
+<section class="problem">
+    <div class="problem-inner">
+        <div class="section-label">The Problem</div>
+        <h2>Compliance is getting harder.<br>Penalties are getting bigger.</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="penalty">Up to &pound;6,000</div>
+                <h3>Missed gas safety renewal</h3>
+                <p>Annual CP12 certificate expired by even one day. No grace period. Plus potential imprisonment for serious cases.</p>
+            </div>
+            <div class="problem-card">
+                <div class="penalty">Up to &pound;40,000</div>
+                <h3>EICR non-compliance</h3>
+                <p>Failed to provide valid electrical safety report or complete remedial work within 28 days. New maximum penalty from November 2025.</p>
+            </div>
+            <div class="problem-card">
+                <div class="penalty">1-3x deposit</div>
+                <h3>Deposit protection failure</h3>
+                <p>Protected one day late? Forgot prescribed information? Courts must award 1-3x the deposit amount. Tenant can claim up to 6 years later.</p>
+            </div>
+            <div class="problem-card">
+                <div class="penalty">Up to &pound;7,000</div>
+                <h3>Renters' Rights Act breach</h3>
+                <p>Missing written statement, information sheet, or other new requirements from May 2026. Up to &pound;40,000 for continuing breaches.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="solution">
+    <div class="section-label">The Solution</div>
+    <h2>Meet Thea. She manages your compliance.</h2>
+    <p>Not reminders. Not a dashboard you have to check. Thea monitors, reasons, and acts autonomously.</p>
+
+    <div class="feature-list">
+        <div class="feature">
+            <div class="feature-icon">&#128203;</div>
+            <h3>Compliance intelligence</h3>
+            <p>Thea tracks gas safety, EICR, EPC, deposit protection, Right to Rent, and Renters' Rights Act deadlines across your entire portfolio. Alerts at 90, 60, 30, and 7 days.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#128172;</div>
+            <h3>24/7 tenant communication</h3>
+            <p>Thea handles tenant WhatsApp and email messages around the clock. Classifies maintenance by urgency. Responds intelligently. Escalates when needed.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#128176;</div>
+            <h3>Rent arrears automation</h3>
+            <p>Monitors payments. Sends escalating reminders from friendly nudge to formal notice. You only get involved when it matters.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#9989;</div>
+            <h3>Onboarding checklists</h3>
+            <p>Auto-generates every document and check needed before keys are handed over. Blocks handover if anything is missing. No more forgotten paperwork.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#128300;</div>
+            <h3>Regulatory reasoning</h3>
+            <p>Thea cross-references regulations. She understands that a boiler replacement invalidates the current CP12. She knows the Renters' Rights Act implications of every action.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">&#128196;</div>
+            <h3>Audit trail</h3>
+            <p>Every decision logged. Every alert documented. Every communication recorded. Full compliance evidence if you ever need it.</p>
+        </div>
+    </div>
+</section>
+
+<section class="comparison">
+    <div class="comparison-inner">
+        <h2>Before vs. after</h2>
+        <div class="comparison-grid">
+            <div class="comparison-col before">
+                <h3>Without Thea</h3>
+                <div class="comparison-item">Gas safety tracked in a spreadsheet. Missed one last year — &pound;3,000 fine.</div>
+                <div class="comparison-item">Tenant WhatsApps at 10pm about a leak. You see it at 8am. They're furious.</div>
+                <div class="comparison-item">Deposit prescribed info served on day 32. Tenant claims 3x deposit two years later.</div>
+                <div class="comparison-item">New tenant moved in without info sheet. You didn't know you needed one.</div>
+                <div class="comparison-item">Rent 5 days late. You forgot to chase. Now it's 3 weeks.</div>
+            </div>
+            <div class="comparison-col after">
+                <h3>With Thea</h3>
+                <div class="comparison-item">Thea alerted you 90 days before expiry. Engineer booked. Certificate renewed on time.</div>
+                <div class="comparison-item">Thea responds in 30 seconds. Classifies as P2 urgent. Contractor contacted. You review in the morning.</div>
+                <div class="comparison-item">Auto-alert on day 1. Prescribed info served and logged within 48 hours of deposit receipt.</div>
+                <div class="comparison-item">Onboarding checklist auto-generated. Info sheet flagged as required. Blocks keys until served.</div>
+                <div class="comparison-item">Friendly SMS on day 1. Follow-up on day 3. Formal notice on day 5. You only see it if it hits day 14.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section" id="signup">
+    <div class="section-label">Early Access</div>
+    <h2>Join the waitlist</h2>
+    <p>We're building Thea with letting agents, not for them. Early members shape the product and get priority access.</p>
+    <form class="signup-form" id="waitlistForm" onsubmit="handleSubmit(event)">
+        <input type="email" placeholder="Your email address" required id="emailInput">
+        <button type="submit">Join Waitlist</button>
+    </form>
+    <div class="success-msg" id="successMsg">You're on the list. We'll be in touch soon.</div>
+    <p class="cta-note">No spam. Just updates on our progress and early access.</p>
+</section>
+
+<footer>
+    &copy; 2026 Herth. Built in the UK for UK letting agencies.
+</footer>
+
+<script>
+function handleSubmit(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value;
+    const btn = document.querySelector('.signup-form button');
+    btn.textContent = 'Submitting...';
+    btn.disabled = true;
+
+    // ⚠️ REPLACE 'YOUR_FORM_ID' with your actual Formspree form ID
+    // Steps: 1) Go to formspree.io  2) Sign up free  3) Create a form  4) Copy the form ID
+    // Example: if your endpoint is https://formspree.io/f/xpwzgkbn, your ID is xpwzgkbn
+    fetch('https://formspree.io/f/xojydobl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: email })
+    })
+    .then(function(response) {
+        if (response.ok) {
+            document.getElementById('waitlistForm').style.display = 'none';
+            document.getElementById('successMsg').style.display = 'block';
+        } else {
+            btn.textContent = 'Join Waitlist';
+            btn.disabled = false;
+            alert('Something went wrong. Please try again.');
+        }
+    })
+    .catch(function() {
+        btn.textContent = 'Join Waitlist';
+        btn.disabled = false;
+        alert('Connection error. Please try again.');
+    });
+}
+</script>
+
+</body>
+</html>
